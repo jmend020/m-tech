@@ -19,9 +19,9 @@
         <ul class="nav-links" id="primary-navigation">
             <li><a href="">Home</a></li>
             <li><a href="">About</a></li>
-            <li><a href="">Services</a></li>
+            <li><a href="#services">Services</a></li>
             <li><a href="">Portfolio</a></li>
-            <li><a href="">Contact</a></li>
+            <li><a href="#contact">Contact</a></li>
             <li><a href="">Login</a></li>
         </ul>
     </nav>
@@ -39,6 +39,67 @@
         <div class="hero-image">
             <img src="images/hero-image.png" alt="Hero Image" width="2200" height="1000">
         </div>
+    </section>
+
+    <section class="services" id="services" aria-labelledby="services-title">
+        <div class="services-intro">
+            <p class="section-kicker">What we build</p>
+            <h2 id="services-title">Digital work that earns its place in your business.</h2>
+            <p>Clear design, useful tools, and dependable systems made around the way your team actually works.</p>
+        </div>
+
+        <div class="services-grid">
+            <article class="service-card">
+                <h3>Web Design</h3>
+                <p>Thoughtful, responsive websites with a strong point of view and an easy path for customers to take action.</p>
+            </article>
+            <article class="service-card">
+                <h3>Web Applications</h3>
+                <p>Practical browser-based tools that give your customers and team a simpler way to get work done.</p>
+            </article>
+            <article class="service-card">
+                <h3>Workflow Automation</h3>
+                <p>Connected processes that reduce repeat admin, keep information moving, and make routine work more reliable.</p>
+            </article>
+            <article class="service-card">
+                <h3>Custom Software</h3>
+                <p>Purpose-built software for the problems that off-the-shelf platforms never quite solve.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+        <div class="contact-intro">
+            <p class="section-kicker">Start a conversation</p>
+            <h2 id="contact-title">Have a project in mind?</h2>
+            <p>Tell us where you are now, what needs to change, and what a better day-to-day would look like.</p>
+        </div>
+
+        <form class="contact-form">
+            <div class="form-field">
+                <label for="first-name">First name</label>
+                <input id="first-name" name="first-name" type="text" autocomplete="given-name" required>
+            </div>
+            <div class="form-field">
+                <label for="last-name">Last name</label>
+                <input id="last-name" name="last-name" type="text" autocomplete="family-name" required>
+            </div>
+            <div class="form-field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="form-field form-field-wide">
+                <label for="company">Company <span>(optional)</span></label>
+                <input id="company" name="company" type="text" autocomplete="organization">
+            </div>
+            <div class="form-field form-field-wide">
+                <label for="message">How can we help?</label>
+                <textarea id="message" name="message" rows="5" required></textarea>
+            </div>
+            <div class="form-actions form-field-wide">
+                <button class="contact-submit" type="submit">Send your message</button>
+            </div>
+        </form>
     </section>
 </main>
 
