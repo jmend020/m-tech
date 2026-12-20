@@ -175,7 +175,7 @@ html {
   overflow: hidden;
   display: flex;
   align-items: center;
-  border-bottom: 2px solid #9C111E;
+  border-bottom: 3px solid #9C111E;
 }
 
 .hero::after {
@@ -183,79 +183,60 @@ html {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(90deg, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.76) 44%, rgba(0, 0, 0, 0.16) 76%, rgba(0, 0, 0, 0.08) 100%);
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.78) 30%, rgba(0, 0, 0, 0.58) 48%, rgba(0, 0, 0, 0.2) 100%);
 }
 
 .hero-text {
+  border-radius: 20px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   justify-content: flex-start;
-  box-sizing: border-box;
-  max-width: 1180px;
-  width: 100%;
-  margin: 0 auto;
-  padding: 4rem max(7%, calc((100% - 1180px) / 2));
+  padding: 20px;
+  max-width: 700px;
+  margin: 0 0 0 19%;
   position: relative;
   z-index: 1;
 }
 
 .hero-title {
-  max-width: 780px;
-  margin: 0;
-  font-size: clamp(3.25rem, 6vw, 5.25rem);
-  line-height: 0.96;
-  letter-spacing: -0.055em;
-  font-weight: 800;
+  font-size: 2.9rem;
   color: #fff;
 }
-
-.hero-title::before {
-  content: "";
-  display: block;
-  width: 72px;
-  height: 8px;
-  margin-bottom: 1.5rem;
-  background: #9C111E;
-}
-
 .hero-subtitle {
-  max-width: 620px;
-  margin: 1.75rem 0 0;
-  font-size: clamp(1.1rem, 1.8vw, 1.35rem);
-  line-height: 1.5;
-  color: #ddd;
+  font-size: 1.7rem;
+  color: #ccc;
+  margin-bottom: 20px;
 }
-
 .hero-btn {
+  gap: 20px;
   display: flex;
-  margin-top: 2rem;
+  flex-direction: row;
+  margin-top: 20px;
 }
 
 .hero-button {
-  display: inline-flex;
-  align-items: center;
-  min-height: 52px;
-  box-sizing: border-box;
-  padding: 0.9rem 1.35rem;
+  display: block;
+  margin: 20px auto;
+  padding: 10px 20px;
   background-color: #9C111E;
   color: #fff;
-  border: 1px solid #9C111E;
-  text-decoration: none;
-  font-weight: 800;
+  border: none;
+  border-radius: 20px;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  text-decoration: none;
 }
 
 .hero-button:hover {
-  background-color: #fff;
-  color: #111;
+  background-color: #790E18;
 }
+
 .hero-image {
   position: absolute;
   inset: 0;
   z-index: -2;
 }
+
 .hero-image img {
   display: block;
   width: 100%;
@@ -272,20 +253,20 @@ html {
   }
 
   .hero::after {
-    background: linear-gradient(90deg, rgba(0, 0, 0, 0.88), rgba(0, 0, 0, 0.58));
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.5));
   }
 
   .hero-text {
-    margin: 0;
-    padding: 3.5rem 7%;
+    margin: 0 7%;
+    padding: 20px 0;
   }
 
   .hero-title {
-    font-size: clamp(2.65rem, 11vw, 4.25rem);
+    font-size: clamp(2.25rem, 8vw, 2.9rem);
   }
 
   .hero-subtitle {
-    font-size: 1.1rem;
+    font-size: clamp(1.2rem, 4.8vw, 1.7rem);
   }
 }
 
@@ -333,7 +314,9 @@ html {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   border-top: 1px solid #111;
+  border-right: 1px solid #aaa79f;
   border-bottom: 1px solid #111;
+  border-left: 1px solid #aaa79f;
 }
 
 .service-card {
@@ -378,6 +361,79 @@ html {
   font-size: 0.78rem;
   font-weight: 800;
   letter-spacing: 0.12em;
+}
+
+/*---------portfolio section---------*/
+.portfolio {
+  padding: clamp(4.5rem, 9vw, 8rem) max(7%, calc((100% - 1180px) / 2));
+  background-color: #fff;
+  color: #111;
+}
+
+.portfolio-intro {
+  max-width: 690px;
+  margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.portfolio h2 {
+  max-width: 660px;
+  margin: 0;
+  font-size: clamp(2.75rem, 5vw, 4.75rem);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+.portfolio-intro > p:last-child {
+  max-width: 590px;
+  margin: 1.25rem 0 0;
+  color: #444;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5vw, 2rem);
+}
+
+.portfolio-placeholder {
+  box-sizing: border-box;
+  aspect-ratio: 4 / 3;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  border: 1px solid #aaa79f;
+  border-top: 5px solid #9C111E;
+  background-color: #f3f1eb;
+}
+
+.portfolio-placeholder:nth-child(2) {
+  background-color: #e9e5dc;
+}
+
+.portfolio-placeholder:nth-child(3) {
+  background-color: #f7f6f2;
+}
+
+.portfolio-placeholder-index {
+  color: #9C111E;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.portfolio-placeholder-label {
+  align-self: center;
+  color: #555;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.6;
+  text-align: center;
+  text-transform: uppercase;
 }
 
 /*---------contact section---------*/
@@ -495,6 +551,10 @@ html {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .portfolio-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .service-card:nth-child(2) {
     border-right: 0;
   }
@@ -508,6 +568,15 @@ html {
   .services {
     padding-right: 1.5rem;
     padding-left: 1.5rem;
+  }
+
+  .portfolio {
+    padding-right: 1.5rem;
+    padding-left: 1.5rem;
+  }
+
+  .portfolio-grid {
+    grid-template-columns: 1fr;
   }
 
   .services-grid {
