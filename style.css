@@ -199,7 +199,7 @@ body.has-scroll-reveal [data-scroll-reveal].is-visible {
 
 /*---------hero section---------*/
 .hero {
-  min-height: clamp(480px, 52vw, 720px);
+  min-height: clamp(520px, 56vw, 780px);
   overflow: hidden;
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
@@ -536,7 +536,7 @@ body.has-scroll-reveal [data-scroll-reveal].is-visible {
 
 /*---------services section---------*/
 .services {
-  background-color: #f3f1eb;
+  background-color: #fff;
   color: #111;
   padding: clamp(4.5rem, 9vw, 8rem) max(7%, calc((100% - 1180px) / 2));
 }
@@ -829,15 +829,14 @@ body.has-scroll-reveal [data-scroll-reveal].is-visible {
 }
 
 .footer-wordmark {
-  color: #fff;
-  font-size: 1.7rem;
-  font-weight: 800;
-  letter-spacing: -0.06em;
+  display: inline-block;
   text-decoration: none;
 }
 
-.footer-wordmark:hover {
-  color: #9C111E;
+.footer-wordmark img {
+  display: block;
+  width: 210px;
+  height: auto;
 }
 
 .footer-brand p {
