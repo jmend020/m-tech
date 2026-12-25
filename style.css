@@ -370,8 +370,10 @@ body.has-scroll-reveal [data-scroll-reveal].is-visible {
 }
 
 .about-story-first {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
   grid-template-areas:
-    "heading copy";
+    "image heading"
+    "image copy";
 }
 
 .about-story-first .about-story-heading {
@@ -380,6 +382,11 @@ body.has-scroll-reveal [data-scroll-reveal].is-visible {
 
 .about-story-first .about-story-copy {
   grid-area: copy;
+}
+
+.about-story-first .about-story-first-image {
+  grid-area: image;
+  aspect-ratio: 4 / 3;
 }
 
 .about-story-second {
@@ -512,6 +519,7 @@ body.has-scroll-reveal [data-scroll-reveal].is-visible {
   .about-story-first {
     grid-template-areas:
       "heading"
+      "image"
       "copy";
   }
 
