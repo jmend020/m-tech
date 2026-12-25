@@ -939,6 +939,33 @@ body.has-scroll-reveal [data-scroll-reveal].is-visible {
   margin: 0;
 }
 
+.footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.footer-actions .admin-login {
+  padding: 0.55rem 0.85rem;
+  border: 1px solid #666;
+  border-radius: 2px;
+  color: #fff;
+  white-space: nowrap;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.footer-actions .admin-login:hover {
+  border-color: #9C111E;
+  background-color: #9C111E;
+  color: #fff;
+}
+
+.footer-actions .admin-login:focus-visible,
+.footer-bottom a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
 @media (max-width: 1050px) {
   .services-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1020,6 +1047,11 @@ body.has-scroll-reveal [data-scroll-reveal].is-visible {
     flex-direction: column;
     padding-right: 1.5rem;
     padding-left: 1.5rem;
+  }
+
+  .footer-actions {
+    width: 100%;
+    justify-content: space-between;
   }
 }
 
