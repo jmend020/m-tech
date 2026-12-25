@@ -199,7 +199,7 @@ body.has-scroll-reveal [data-scroll-reveal].is-visible {
 
 /*---------hero section---------*/
 .hero {
-  min-height: clamp(520px, 56vw, 780px);
+  min-height: clamp(620px, 64vw, 860px);
   overflow: hidden;
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
@@ -229,13 +229,15 @@ body.has-scroll-reveal [data-scroll-reveal].is-visible {
 }
 
 .hero-title {
-  font-size: 2.9rem;
+  font-size: clamp(3rem, 4.2vw, 4.25rem);
   color: #fff;
 }
 .hero-subtitle {
-  font-size: 1.7rem;
+  max-width: 38rem;
+  font-size: clamp(1.55rem, 2vw, 1.9rem);
   color: #ccc;
-  margin-bottom: 20px;
+  line-height: 1.45;
+  margin: 0 0 20px;
 }
 .hero-btn {
   gap: 20px;
@@ -247,7 +249,9 @@ body.has-scroll-reveal [data-scroll-reveal].is-visible {
 .hero-button {
   display: block;
   margin: 20px 0;
-  padding: 10px 20px;
+  padding: 12px 24px;
+  font-size: 1.05rem;
+  font-weight: 700;
   background-color: #9C111E;
   color: #fff;
   border: none;
@@ -286,11 +290,12 @@ body.has-scroll-reveal [data-scroll-reveal].is-visible {
   }
 
   .hero-text {
-    padding: 2rem 7%;
+    min-height: 420px;
+    padding: 3.25rem 7%;
   }
 
   .hero-image {
-    min-height: 280px;
+    min-height: 360px;
     border-top: 3px solid #9C111E;
     border-left: 0;
   }
