@@ -44,7 +44,7 @@
 
 ## 3. Services
 
-The mtS website presents four core service categories:
+The mtS website presents five core service categories:
 
 ### Web Design
 Design and build responsive websites that communicate a business's value, establish credibility, and help customers take action.
@@ -57,6 +57,9 @@ Reduce repetitive manual work by connecting tools and automating routine busines
 
 ### Custom Software
 Develop purpose-built software when off-the-shelf tools do not fit the business's requirements.
+
+### Custom PC Builds
+Build custom PCs designed around how clients work, create, or play.
 
 **Copy guidance:** Explain outcomes in plain language. Avoid promising specific results, integrations, timelines, or capabilities unless they are confirmed and can be delivered.
 
