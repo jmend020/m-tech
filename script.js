@@ -1,7 +1,9 @@
+// Mobile navigation: finds the menu button and links, then keeps both open/closed states in sync.
 const menuToggle = document.querySelector('.menu-toggle');
 const navLinks = document.querySelector('.nav-links');
 
 if (menuToggle && navLinks) {
+  // Resets the menu classes and accessible state.
   const closeMenu = () => {
     menuToggle.classList.remove('is-open');
     navLinks.classList.remove('is-open');
@@ -9,6 +11,7 @@ if (menuToggle && navLinks) {
     menuToggle.setAttribute('aria-label', 'Open navigation menu');
   };
 
+  // Opens or closes the menu and updates the button's accessibility attributes.
   menuToggle.addEventListener('click', () => {
     const isOpen = menuToggle.classList.toggle('is-open');
     navLinks.classList.toggle('is-open', isOpen);
@@ -16,15 +19,18 @@ if (menuToggle && navLinks) {
     menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
   });
 
+  // Closes the mobile menu after a navigation link is selected.
   navLinks.addEventListener('click', (event) => {
     if (event.target.closest('a')) closeMenu();
   });
 
+  // Desktop navigation does not need the mobile open state.
   window.addEventListener('resize', () => {
     if (window.innerWidth > 768) closeMenu();
   });
 }
 
+// Active-section navigation: pairs each internal navigation link with its target section.
 const sectionNavigationLinks = [...document.querySelectorAll('.nav-links a[href^="#"]:not(.nav-action)')]
   .map((link) => ({
     link,
@@ -33,8 +39,10 @@ const sectionNavigationLinks = [...document.querySelectorAll('.nav-links a[href^
   .filter(({ section }) => section);
 
 if (sectionNavigationLinks.length > 0) {
+  // Stores the pending animation frame so scroll updates can be batched.
   let activeSectionFrame = 0;
 
+  // Marks the section near the bottom of the header as the current navigation location.
   const updateActiveSection = () => {
     activeSectionFrame = 0;
     const header = document.querySelector('header');
@@ -44,6 +52,7 @@ if (sectionNavigationLinks.length > 0) {
       return bounds.top <= activationLine && bounds.bottom > activationLine;
     });
 
+    // Adds aria-current only to the link for the active section.
     sectionNavigationLinks.forEach(({ link }) => {
       if (activeItem?.link === link) {
         link.setAttribute('aria-current', 'location');
@@ -53,16 +62,19 @@ if (sectionNavigationLinks.length > 0) {
     });
   };
 
+  // Schedules one active-section update on the next animation frame.
   const scheduleActiveSectionUpdate = () => {
     if (activeSectionFrame) return;
     activeSectionFrame = window.requestAnimationFrame(updateActiveSection);
   };
 
+  // Recalculate the active section as the user scrolls or the viewport changes.
   window.addEventListener('scroll', scheduleActiveSectionUpdate, { passive: true });
   window.addEventListener('resize', scheduleActiveSectionUpdate);
   updateActiveSection();
 }
 
+// Scroll reveal: finds elements that opt into the IntersectionObserver animation.
 const scrollRevealTargets = document.querySelectorAll('[data-scroll-reveal]');
 
 if (
@@ -70,8 +82,10 @@ if (
   'IntersectionObserver' in window &&
   !window.matchMedia('(prefers-reduced-motion: reduce)').matches
 ) {
+  // Enables scroll-reveal styles only when the browser and user preference support the effect.
   document.body.classList.add('has-scroll-reveal');
 
+  // Reveals each target once it enters the viewport, then stops observing it.
   const scrollRevealObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
@@ -87,9 +101,11 @@ if (
   scrollRevealTargets.forEach((target) => scrollRevealObserver.observe(target));
 }
 
+// Hero carousel: combines an introduction slide and cloned service-card slides.
 const heroCarousel = document.querySelector('.hero-carousel');
 
 if (heroCarousel) {
+  // Cache the elements that control and contain the carousel.
   const slidesContainer = heroCarousel.querySelector('.hero-slides');
   const controls = heroCarousel.querySelector('.hero-controls');
   const pagination = heroCarousel.querySelector('.hero-carousel-pagination');
@@ -99,6 +115,7 @@ if (heroCarousel) {
   const introductionSlide = heroCarousel.querySelector('.hero-slide');
   const serviceCards = [...document.querySelectorAll('.services-grid .service-card')];
 
+  // Initialize only when every required carousel element and at least one service card exists.
   if (
     slidesContainer &&
     controls &&
@@ -109,6 +126,7 @@ if (heroCarousel) {
     introductionSlide &&
     serviceCards.length > 0
   ) {
+    // Start with the existing introduction slide, then append one slide per service card.
     const slides = [introductionSlide];
 
     serviceCards.forEach((serviceCard) => {
@@ -116,9 +134,11 @@ if (heroCarousel) {
       const title = card.querySelector('h3')?.textContent.trim() ?? 'Service';
       const slide = document.createElement('div');
 
+      // Remove reveal behavior and adapt the cloned card for carousel presentation.
       card.classList.add('hero-service-card');
       card.removeAttribute('data-scroll-reveal');
 
+      // Add accessible slide semantics and place the cloned card inside the slide.
       slide.className = 'hero-slide';
       slide.setAttribute('role', 'group');
       slide.setAttribute('aria-roledescription', 'slide');
@@ -128,8 +148,11 @@ if (heroCarousel) {
       slides.push(slide);
     });
 
+    // Track the total slide count and whether the user prefers reduced motion.
     const slideCount = slides.length;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    // Create a pagination button for every slide and keep labels/descriptions up to date.
     const dots = slides.map((slide, index) => {
       const label = index === 0
         ? 'Introduction'
@@ -147,11 +170,13 @@ if (heroCarousel) {
       return dot;
     });
 
+    // Carousel state: active slide, automatic rotation, and pending timers.
     let activeSlide = 0;
     let rotationEnabled = !reducedMotion.matches;
     let rotationTimer;
     let transitionTimer;
 
+    // Updates the play/pause button and whether assistive technology should announce changes.
     const updateRotationControl = () => {
       const isRotating = rotationEnabled;
       rotationButton.setAttribute(
@@ -166,6 +191,7 @@ if (heroCarousel) {
       slidesContainer.setAttribute('aria-live', isAutoRotationActive ? 'off' : 'polite');
     };
 
+    // Synchronizes hidden, inert, accessible-label, and current-dot state for every slide.
     const updateSlideState = () => {
       slides.forEach((slide, slideIndex) => {
         const isActive = slideIndex === activeSlide;
@@ -181,6 +207,7 @@ if (heroCarousel) {
       });
     };
 
+    // Cancels the transition cleanup timer and removes all temporary transition classes.
     const clearSlideTransitions = () => {
       window.clearTimeout(transitionTimer);
       transitionTimer = undefined;
@@ -194,6 +221,7 @@ if (heroCarousel) {
       });
     };
 
+    // Moves from the active slide to a wrapped target slide using the requested direction.
     const showSlide = (index, direction = 1) => {
       const nextSlide = (index + slideCount) % slideCount;
       if (nextSlide === activeSlide) return;
@@ -219,11 +247,13 @@ if (heroCarousel) {
       transitionTimer = window.setTimeout(clearSlideTransitions, 450);
     };
 
+    // Stops and clears the pending automatic-rotation timer.
     const clearRotationTimer = () => {
       window.clearTimeout(rotationTimer);
       rotationTimer = undefined;
     };
 
+    // Resets the five-second timer when rotation is allowed; pauses it when it is not.
     const scheduleRotation = () => {
       clearRotationTimer();
       updateRotationControl();
@@ -242,10 +272,12 @@ if (heroCarousel) {
       }, 5000);
     };
 
+    // Activate the first slide, reveal the controls, and mark the carousel ready for CSS.
     updateSlideState();
     controls.hidden = false;
     heroCarousel.classList.add('is-ready');
 
+    // Previous/next buttons change slides and restart the automatic rotation timer.
     previousButton.addEventListener('click', () => {
       showSlide(activeSlide - 1, -1);
       scheduleRotation();
@@ -256,11 +288,13 @@ if (heroCarousel) {
       scheduleRotation();
     });
 
+    // The play/pause button toggles automatic rotation.
     rotationButton.addEventListener('click', () => {
       rotationEnabled = !rotationEnabled;
       scheduleRotation();
     });
 
+    // Pauses rotation while the carousel is keyboard-focusable and resumes after focus leaves.
     heroCarousel.addEventListener('focusin', () => {
       clearRotationTimer();
       updateRotationControl();
@@ -269,6 +303,7 @@ if (heroCarousel) {
       if (!heroCarousel.contains(event.relatedTarget)) scheduleRotation();
     });
 
+    // Adds left/right arrow keyboard navigation.
     heroCarousel.addEventListener('keydown', (event) => {
       if (event.key === 'ArrowRight') {
         event.preventDefault();
@@ -281,6 +316,7 @@ if (heroCarousel) {
       }
     });
 
+    // Pauses or resumes when the page visibility or reduced-motion preference changes.
     document.addEventListener('visibilitychange', scheduleRotation);
     reducedMotion.addEventListener('change', () => {
       rotationEnabled = !reducedMotion.matches;
