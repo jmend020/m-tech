@@ -188,20 +188,20 @@ understand before maintaining them.
 
 **Structure:** `README.md`, `index.html`, `style.css`, `script.js`, and `images/` containing `hero-image.png`, `m-tech-logo.png`, `m-tech-modern.png`, `m-tech-one.png`, and `m-tech-two.png`.
 
-**Responsive breakpoints:** `1050px` changes service cards from four columns to two; `768px` changes navigation to a hamburger menu and adjusts the hero; `680px` stacks services, contact content, and form fields into one column.
+**Responsive breakpoints:** `1050px` changes service cards from four columns to two; `980px` adjusts the hero carousel sizing; `768px` changes navigation to a hamburger menu; `680px` stacks services, contact content, and form fields into one column.
 
-**Current page state:** Navigation has a JavaScript-controlled mobile menu with `aria-expanded` and an updating accessible label. Home, About, Portfolio, and Login links have empty `href`s. The hero has an image with dark overlay, headline, subtitle, and CTA button; the CTA has no action or destination. Four service cards are implemented. Contact form has labeled required name, email, and message fields plus optional company, but no submission endpoint/handler, confirmation/error state, or privacy notice. Footer element is empty.
+**Current page state:** Navigation has a JavaScript-controlled mobile menu with `aria-expanded` and an updating accessible label. The hero is a full-width five-slide carousel: the introduction appears first, followed by the four service cards. It advances every five seconds when automatic rotation is enabled, with manual controls, keyboard navigation, and reduced-motion support. The original hero image and hover-based panel expansion have been removed. Four service cards are implemented. Contact form has labeled required name, email, and message fields plus optional company, but no submission endpoint/handler, confirmation/error state, or privacy notice. Footer element is empty.
 
 **Gaps:** Several navigation destinations are empty, and hero CTA has no destination. The contact form has no configured submission handling and cannot deliver inquiries. No explicit `:focus-visible` styles are defined; form controls suppress the browser outline and only change border color on focus. Some image alt text is generic. Images could benefit from optimization. Accessibility target and browser/device support are undecided. Hosting, deployment, analytics, and privacy requirements remain undecided. Browser rendering was not verified during inspection.
 
-**Conventions:** Semantic sections and service articles; labeled form controls. CSS is in one file, organized with section comments, using Flexbox/Grid and responsive `clamp()` sizing. JavaScript currently handles only mobile navigation. There is no component system or design-token layer. Primary brand accent confirmed in CSS: `#9C111E`. Font stack is `Avenir, Montserrat, Corbel, 'URW Gothic', source-sans-pro, sans-serif`; there are no downloaded/imported fonts, and color values are embedded in rules.
+**Conventions:** Semantic sections and service articles; labeled form controls. CSS is in one file, organized with section comments, using Flexbox/Grid and responsive `clamp()` sizing. JavaScript handles mobile navigation, active section navigation, scroll reveals, and the hero carousel. There is no component system or design-token layer. Primary brand accent confirmed in CSS: `#9C111E`. Font stack is `Avenir, Montserrat, Corbel, 'URW Gothic', source-sans-pro, sans-serif`; there are no downloaded/imported fonts, and color values are embedded in rules.
 
 ## 8. Current known project history
 
 -   The mtS website is being built from scratch.
 -   The navigation bar has been completed.
--   The hero section has been iterated on, including work on text
-    legibility over imagery.
+-   The hero section has been iterated on, including text legibility and
+    a change from image-led panels to a full-width service carousel.
 -   The developer has been refining the visual identity and responsive
     presentation.
 -   Four service cards for Web Design, Web Applications, Workflow Automation, and Custom Software have been implemented.

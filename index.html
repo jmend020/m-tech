@@ -30,28 +30,35 @@
 
 <main>
     <section class="hero" id="home">
-        <div class="hero-text">
-            <div class="hero-copy">
-                <p class="hero-kicker">
-                    <span>Helping your small business grow,<br>one <strong>digital solution</strong> at a time.</span>
-                </p>
-                <h1 class="hero-title">Modern Tech.<br><span>Real Solutions.</span></h1>
-                <p class="hero-subtitle">From thoughtful websites to custom applications, <strong>m-tech Studios</strong> builds practical digital solutions to help your business thrive.</p>
-                <div class="hero-actions">
-                    <a class="hero-button" href="#services">Explore our services <span aria-hidden="true">→</span></a>
-                    <a class="hero-secondary" href="#portfolio">View our work</a>
+        <div class="hero-carousel" role="region" aria-roledescription="carousel" aria-label="m-tech Studios introduction and services">
+            <div class="hero-slides" aria-live="off">
+                <div class="hero-slide is-active" role="group" aria-roledescription="slide" aria-label="Slide 1: Introduction">
+                    <div class="hero-copy">
+                        <p class="hero-kicker">
+                            <span>Helping your small business grow,<br>one <strong>digital solution</strong> at a time.</span>
+                        </p>
+                        <h1 class="hero-title">Modern Tech.<br><span>Real Solutions.</span></h1>
+                        <p class="hero-subtitle">From thoughtful websites to custom applications, <strong>m-tech Studios</strong> builds practical digital solutions to help your business thrive.</p>
+                        <div class="hero-actions">
+                            <a class="hero-button" href="#services">Explore our services <span aria-hidden="true">→</span></a>
+                            <a class="hero-secondary" href="#portfolio">View our work</a>
+                        </div>
+                    </div>
                 </div>
             </div>
+            <div class="hero-controls" role="group" aria-label="Carousel controls">
+                <button class="hero-carousel-toggle" type="button" aria-label="Pause automatic rotation">
+                    <span aria-hidden="true">Ⅱ</span>
+                </button>
+                <button class="hero-carousel-previous" type="button" aria-label="Previous slide">
+                    <span aria-hidden="true">←</span>
+                </button>
+                <div class="hero-carousel-pagination" role="group" aria-label="Choose a slide"></div>
+                <button class="hero-carousel-next" type="button" aria-label="Next slide">
+                    <span aria-hidden="true">→</span>
+                </button>
+            </div>
         </div>
-        <figure class="hero-image">
-            <img src="images/hero-image.png" alt="A collection of website, online store, and software design concepts" width="1672" height="941">
-            <figcaption>
-                <span>Design.</span>
-                <span>Develop.</span>
-                <span>Automate.</span>
-                <strong>Innovate.</strong>
-            </figcaption>
-        </figure>
     </section>
 
     <section class="services" id="services" aria-labelledby="services-title">
@@ -180,6 +187,44 @@
                 <span class="portfolio-placeholder-label">Project preview<br>coming soon</span>
             </div>
         </div>
+
+        <section class="portfolio-testimonials" aria-labelledby="testimonials-title">
+            <div class="portfolio-testimonials-intro">
+                <p class="section-kicker">Testimonials</p>
+                <h3 id="testimonials-title">Feedback we look forward to earning.</h3>
+                <p>Sample quotes and stock portraits below are placeholders only, not real client feedback or endorsements.</p>
+            </div>
+
+            <div class="portfolio-testimonial-grid">
+                <article class="portfolio-testimonial" data-scroll-reveal>
+                    <p class="portfolio-testimonial-label">Sample testimonial</p>
+                    <blockquote>“They took time to understand what our business needed and made the whole process feel straightforward.”</blockquote>
+                    <div class="portfolio-testimonial-person">
+                        <img src="https://images.unsplash.com/photo-1624797432677-6f803a98acb3?auto=format&amp;fit=crop&amp;crop=faces&amp;w=160&amp;h=160&amp;q=80" alt="Stock portrait placeholder of a man in a gray blazer, not a client" width="72" height="72" loading="lazy" decoding="async">
+                        <p><strong>Sample client</strong><span>Small business owner</span></p>
+                    </div>
+                    <p class="portfolio-photo-credit">Portrait by <a href="https://unsplash.com/@d_ocean" target="_blank" rel="noopener noreferrer">Danny Ocean</a> on <a href="https://unsplash.com/photos/man-in-gray-suit-jacket-smiling-ehUYU820lcA" target="_blank" rel="noopener noreferrer">Unsplash</a>.</p>
+                </article>
+                <article class="portfolio-testimonial" data-scroll-reveal>
+                    <p class="portfolio-testimonial-label">Sample testimonial</p>
+                    <blockquote>“The new website gives us a clear, welcoming place to introduce our work and connect with customers.”</blockquote>
+                    <div class="portfolio-testimonial-person">
+                        <img src="https://images.unsplash.com/photo-1758691737587-7630b4d31d16?auto=format&amp;fit=crop&amp;crop=faces&amp;w=160&amp;h=160&amp;q=80" alt="Stock portrait placeholder of a smiling woman, not a client" width="72" height="72" loading="lazy" decoding="async">
+                        <p><strong>Sample client</strong><span>Independent business owner</span></p>
+                    </div>
+                    <p class="portfolio-photo-credit">Portrait by <a href="https://unsplash.com/@silverkblack" target="_blank" rel="noopener noreferrer">Vitaly Gariev</a> on <a href="https://unsplash.com/photos/a-smiling-blonde-woman-in-a-white-shirt-indoors-vnppvekjH6o" target="_blank" rel="noopener noreferrer">Unsplash</a>.</p>
+                </article>
+                <article class="portfolio-testimonial" data-scroll-reveal>
+                    <p class="portfolio-testimonial-label">Sample testimonial</p>
+                    <blockquote>“We needed a simpler way to manage everyday tasks, and now the tools fit how we actually work.”</blockquote>
+                    <div class="portfolio-testimonial-person">
+                        <img src="https://images.unsplash.com/photo-1773146916231-e6aeae932080?auto=format&amp;fit=crop&amp;crop=faces&amp;w=160&amp;h=160&amp;q=80" alt="Stock portrait placeholder of a woman working with craft supplies, not a client" width="72" height="72" loading="lazy" decoding="async">
+                        <p><strong>Sample client</strong><span>Creative business owner</span></p>
+                    </div>
+                    <p class="portfolio-photo-credit">Portrait by <a href="https://unsplash.com/@filipp_roman_photography" target="_blank" rel="noopener noreferrer">Filipp Romanovski</a> on <a href="https://unsplash.com/photos/woman-working-at-a-desk-with-craft-supplies-ag5H7Nqbf9U" target="_blank" rel="noopener noreferrer">Unsplash</a>.</p>
+                </article>
+            </div>
+        </section>
     </section>
 
     <section class="contact" id="contact" aria-labelledby="contact-title">
