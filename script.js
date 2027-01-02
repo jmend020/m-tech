@@ -52,6 +52,9 @@ if (sectionNavigationLinks.length > 0) {
       return bounds.top <= activationLine && bounds.bottom > activationLine;
     });
 
+    // On standalone pages, preserve the markup-defined aria-current state.
+    if (!activeItem) return;
+
     // Adds aria-current only to the link for the active section.
     sectionNavigationLinks.forEach(({ link }) => {
       if (activeItem?.link === link) {

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>m-tech Studios | Home</title>
@@ -8,337 +9,51 @@
     <script src="script.js" defer></script>
 </head>
 <body>
-
-<!------------------------------------------------------navbar section-------------------------------------------------->
 <header>
     <nav class="navbar">
         <img class="logo" src="images/m-tech-modern.png" alt="m-tech Studios Logo" width="250" height="150">
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation menu">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation menu"><span></span><span></span><span></span></button>
         <ul class="nav-links" id="primary-navigation">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#portfolio">Portfolio</a></li>
-            <li><a href="#contact">Contact</a></li>
-            <li><a class="nav-action" href="#contact">Start a project</a></li>
+            <li><a href="index.html" aria-current="page">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="portfolio.html">Portfolio</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a class="nav-action" href="contact.html">Start a project</a></li>
         </ul>
     </nav>
 </header>
 
 <main>
-
-    <!-----------------------------------------------------hero section-------------------------------------------------------->
-    <section class="hero" id="home">
-        <div class="hero-carousel" role="region" aria-roledescription="carousel" aria-label="m-tech Studios introduction and services">
+    <section class="hero page-section" id="home">
+        <div class="hero-carousel" role="region" aria-roledescription="carousel" aria-label="m-tech Studios introduction">
             <div class="hero-slides" aria-live="off">
                 <div class="hero-slide is-active" role="group" aria-roledescription="slide" aria-label="Slide 1: Introduction">
                     <div class="hero-copy">
                         <h1 class="hero-title">Modern Tech.<br><span>Real Solutions.</span></h1>
-                        <p class="hero-kicker">
-                            <span>Helping your small business grow,<br>one <strong>digital solution</strong> at a time.</span>
-                        </p>
-                        <p class="hero-subtitle">From thoughtful websites to custom PC builds, <strong>m-tech&nbsp;Studios</strong> builds practical digital solutions to help your business thrive.</p>
-                        <div class="hero-actions">
-                            <a class="hero-button" href="#services">Explore our services</a>
-                            <a class="hero-secondary" href="#portfolio">View our work</a>
-                        </div>
+                        <p class="hero-kicker"><span>Helping your small business grow,<br>one <strong>digital solution</strong> at a time.</span></p>
+                        <p class="hero-subtitle">From thoughtful websites to custom PC builds, <strong>m-tech Studios</strong> builds practical digital solutions to help your business thrive.</p>
+                        <div class="hero-actions"><a class="hero-button" href="services.html">Explore our services</a><a class="hero-secondary" href="portfolio.html">View our work</a></div>
                     </div>
                 </div>
             </div>
             <div class="hero-controls" role="group" aria-label="Carousel controls">
-                <button class="hero-carousel-toggle" type="button" aria-label="Pause automatic rotation">
-                    <span aria-hidden="true">Ⅱ</span>
-                </button>
-                <button class="hero-carousel-previous" type="button" aria-label="Previous slide">
-                    <span aria-hidden="true">←</span>
-                </button>
+                <button class="hero-carousel-toggle" type="button" aria-label="Pause automatic rotation"><span aria-hidden="true">II</span></button>
+                <button class="hero-carousel-previous" type="button" aria-label="Previous slide"><span aria-hidden="true">&larr;</span></button>
                 <div class="hero-carousel-pagination" role="group" aria-label="Choose a slide"></div>
-                <button class="hero-carousel-next" type="button" aria-label="Next slide">
-                    <span aria-hidden="true">→</span>
-                </button>
+                <button class="hero-carousel-next" type="button" aria-label="Next slide"><span aria-hidden="true">&rarr;</span></button>
             </div>
         </div>
-    </section>
-
-    <!--------------------------------------------------------services section------------------------------------------->
-    <section class="services" id="services" aria-labelledby="services-title">
-        <div class="services-intro" data-scroll-reveal>
-            <p class="section-kicker">What we build</p>
-            <h2 id="services-title">Digital work that earns its place in your business.</h2>
-            <p>Clear design, useful tools, and dependable systems made around the way your team actually works.</p>
-        </div>
-
-        <div class="services-grid">
-            <article class="service-card" data-scroll-reveal>
-                <p class="service-index" aria-hidden="true">01</p>
-                <h3>Web Design</h3>
-                <p>Thoughtful, responsive websites with a strong point of view and an easy path for customers to take action.</p>
-            </article>
-            <article class="service-card" data-scroll-reveal>
-                <p class="service-index" aria-hidden="true">02</p>
-                <h3>Web Applications</h3>
-                <p>Practical browser-based tools that give your customers and team a simpler way to get work done.</p>
-            </article>
-            <article class="service-card" data-scroll-reveal>
-                <p class="service-index" aria-hidden="true">03</p>
-                <h3>Workflow Automation</h3>
-                <p>Connected processes that reduce repeat admin, keep information moving, and make routine work more reliable.</p>
-            </article>
-            <article class="service-card" data-scroll-reveal>
-                <p class="service-index" aria-hidden="true">04</p>
-                <h3>Custom Software</h3>
-                <p>Purpose-built software for the problems that off-the-shelf platforms never quite solve.</p>
-            </article>
-            <article class="service-card" data-scroll-reveal>
-                <p class="service-index" aria-hidden="true">05</p>
-                <h3>Custom PC Builds</h3>
-                <p>Custom PC builds designed around how you work, create, or play.</p>
-            </article>
-        </div>
-    </section>
-
-    <!--------------------------------------------------about section------------------------------------------------------->
-    <section class="about" id="about" aria-labelledby="about-title">
-        <div class="about-opening" data-scroll-reveal>
-            <div class="about-intro">
-                <p class="section-kicker">About m-tech Studios</p>
-                <h2 id="about-title">Good ideas deserve great digital solutions.</h2>
-                <p class="about-lead">Technology should help businesses move forward, not make things more complicated.</p>
-            </div>
-            <div class="about-summary">
-                <p>At m-tech Studios, we help small businesses bring their ideas to life through thoughtful web design, custom applications, workflow automation, practical software, and custom PC builds.</p>
-                <p>We're an independent digital studio built around creativity, problem-solving, and a genuine interest in helping businesses grow. Whether you're establishing your online presence, improving the way your business operates, or exploring a new idea, we're here to help make it happen.</p>
-            </div>
-        </div>
-
-        <div class="about-stories">
-            <article class="about-story about-story-first" data-scroll-reveal>
-                <div class="about-story-heading">
-                    <span class="about-story-index" aria-hidden="true">01</span>
-                    <h3>Where it all started</h3>
-                </div>
-                <figure class="about-story-image about-story-first-image">
-                    <img src="images/abt-portrait-2.png" alt="Portrait of the founder of m-tech Studios" width="1086" height="1448" loading="lazy" decoding="async">
-                </figure>
-                <div class="about-story-copy">
-                    <h4>Built from a passion for technology and a desire to create something meaningful.</h4>
-                    <p>m-tech Studios started with a simple ambition: build something of my own while putting my interest in technology, design, and development to good use.</p>
-                    <p>Along the way, I recognized an opportunity to help small businesses access digital solutions that can make a real difference in how they operate, connect with customers, and grow.</p>
-                    <p>What began as a personal ambition grew into a vision for an independent digital studio: one that combines creative thinking, practical technology, and personal collaboration to solve real business challenges.</p>
-                </div>
-            </article>
-
-            <article class="about-story about-story-second" data-scroll-reveal>
-                <div class="about-story-heading">
-                    <span class="about-story-index" aria-hidden="true">02</span>
-                    <h3>A personal approach to digital solutions.</h3>
-                </div>
-                <figure class="about-story-image">
-                    <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="People collaborating around a table, representing a personal approach to digital projects" loading="lazy" decoding="async">
-                </figure>
-                <div class="about-story-copy">
-                    <h4>Your business isn't one-size-fits-all. Your solutions shouldn't be either.</h4>
-                    <p>Every business has different goals, challenges, and ideas. That's why we don't believe in forcing every project into the same mold.</p>
-                    <p>We take the time to understand what you're trying to accomplish, explore the right approach, and build solutions around your actual needs.</p>
-                    <p>From the first conversation to the finished product, our focus is on clear communication, thoughtful execution, and creating something that serves a purpose beyond simply looking good.</p>
-                </div>
-            </article>
-
-            <article class="about-story about-story-third" data-scroll-reveal>
-                <div class="about-story-heading">
-                    <span class="about-story-index" aria-hidden="true">03</span>
-                    <h3>Looking beyond today.</h3>
-                </div>
-                <figure class="about-story-image">
-                    <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Planning notes and a laptop on a desk, representing future goals and growth" loading="lazy" decoding="async">
-                </figure>
-                <div class="about-story-copy">
-                    <h4>Building solutions. Creating opportunities. Growing together.</h4>
-                    <p>Our vision for m-tech Studios goes beyond individual projects.</p>
-                    <p>We want to become a trusted digital partner for small businesses, combining creative design and technology to help them move forward.</p>
-                    <p>As the studio grows, so does our ambition. Alongside client-focused services, we aim to explore and develop our own digital products, applications, and software solutions that solve meaningful problems.</p>
-                    <p>We're here to build more than websites. We're here to turn good ideas into useful technology.</p>
-                </div>
-            </article>
-        </div>
-
-        <div class="about-cta" data-scroll-reveal>
-            <div>
-                <h3>Let's build something meaningful.</h3>
-                <p>Have a business idea, a project in mind, or a challenge you'd like to solve?</p>
-                <p>We'd love to hear about it.</p>
-            </div>
-            <a class="about-cta-link" href="#contact">Let's start a conversation.</a>
-        </div>
-    </section>
-
-    <!-----------------------------------------portfolio section----------------------------------------->
-    <section class="portfolio" id="portfolio" aria-labelledby="portfolio-title">
-        <div class="portfolio-intro" data-scroll-reveal>
-            <p class="section-kicker">Portfolio</p>
-            <h2 id="portfolio-title">A place for the work we build.</h2>
-            <p>Project previews will appear here as new work is ready to share.</p>
-        </div>
-
-        <div class="portfolio-grid">
-            <div class="portfolio-placeholder" role="img" aria-label="Placeholder image for future project 1" data-scroll-reveal>
-                <span class="portfolio-placeholder-index" aria-hidden="true">01</span>
-                <span class="portfolio-placeholder-label">Project preview<br>coming soon</span>
-            </div>
-            <div class="portfolio-placeholder" role="img" aria-label="Placeholder image for future project 2" data-scroll-reveal>
-                <span class="portfolio-placeholder-index" aria-hidden="true">02</span>
-                <span class="portfolio-placeholder-label">Project preview<br>coming soon</span>
-            </div>
-            <div class="portfolio-placeholder" role="img" aria-label="Placeholder image for future project 3" data-scroll-reveal>
-                <span class="portfolio-placeholder-index" aria-hidden="true">03</span>
-                <span class="portfolio-placeholder-label">Project preview<br>coming soon</span>
-            </div>
-        </div>
-
-        <!-----------------------------------------portfolio testimonials section----------------------------------------->
-        <section class="portfolio-testimonials" aria-labelledby="testimonials-title">
-            <div class="portfolio-testimonials-intro">
-                <p class="section-kicker">Testimonials</p>
-                <h3 id="testimonials-title">Feedback we look forward to earning.</h3>
-                <p>Sample quotes and stock portraits below are placeholders only, not real client feedback or endorsements.</p>
-            </div>
-
-            <div class="portfolio-testimonial-grid">
-                <article class="portfolio-testimonial" data-scroll-reveal>
-                    <p class="portfolio-testimonial-label">Sample testimonial</p>
-                    <blockquote>“They took time to understand what our business needed and made the whole process feel straightforward.”</blockquote>
-                    <div class="portfolio-testimonial-person">
-                        <img src="https://images.unsplash.com/photo-1624797432677-6f803a98acb3?auto=format&amp;fit=crop&amp;crop=faces&amp;w=160&amp;h=160&amp;q=80" alt="Stock portrait placeholder of a man in a gray blazer, not a client" width="72" height="72" loading="lazy" decoding="async">
-                        <p><strong>Sample client</strong><span>Small business owner</span></p>
-                    </div>
-                    <p class="portfolio-photo-credit">Portrait by <a href="https://unsplash.com/@d_ocean" target="_blank" rel="noopener noreferrer">Danny Ocean</a> on <a href="https://unsplash.com/photos/man-in-gray-suit-jacket-smiling-ehUYU820lcA" target="_blank" rel="noopener noreferrer">Unsplash</a>.</p>
-                </article>
-                <article class="portfolio-testimonial" data-scroll-reveal>
-                    <p class="portfolio-testimonial-label">Sample testimonial</p>
-                    <blockquote>“The new website gives us a clear, welcoming place to introduce our work and connect with customers.”</blockquote>
-                    <div class="portfolio-testimonial-person">
-                        <img src="https://images.unsplash.com/photo-1758691737587-7630b4d31d16?auto=format&amp;fit=crop&amp;crop=faces&amp;w=160&amp;h=160&amp;q=80" alt="Stock portrait placeholder of a smiling woman, not a client" width="72" height="72" loading="lazy" decoding="async">
-                        <p><strong>Sample client</strong><span>Independent business owner</span></p>
-                    </div>
-                    <p class="portfolio-photo-credit">Portrait by <a href="https://unsplash.com/@silverkblack" target="_blank" rel="noopener noreferrer">Vitaly Gariev</a> on <a href="https://unsplash.com/photos/a-smiling-blonde-woman-in-a-white-shirt-indoors-vnppvekjH6o" target="_blank" rel="noopener noreferrer">Unsplash</a>.</p>
-                </article>
-                <article class="portfolio-testimonial" data-scroll-reveal>
-                    <p class="portfolio-testimonial-label">Sample testimonial</p>
-                    <blockquote>“We needed a simpler way to manage everyday tasks, and now the tools fit how we actually work.”</blockquote>
-                    <div class="portfolio-testimonial-person">
-                        <img src="https://images.unsplash.com/photo-1773146916231-e6aeae932080?auto=format&amp;fit=crop&amp;crop=faces&amp;w=160&amp;h=160&amp;q=80" alt="Stock portrait placeholder of a woman working with craft supplies, not a client" width="72" height="72" loading="lazy" decoding="async">
-                        <p><strong>Sample client</strong><span>Creative business owner</span></p>
-                    </div>
-                    <p class="portfolio-photo-credit">Portrait by <a href="https://unsplash.com/@filipp_roman_photography" target="_blank" rel="noopener noreferrer">Filipp Romanovski</a> on <a href="https://unsplash.com/photos/woman-working-at-a-desk-with-craft-supplies-ag5H7Nqbf9U" target="_blank" rel="noopener noreferrer">Unsplash</a>.</p>
-                </article>
-            </div>
-        </section>
-    </section>
-
-    <!-----------------------------------------contact section----------------------------------------->
-    <section class="contact" id="contact" aria-labelledby="contact-title">
-        <div class="contact-intro" data-scroll-reveal>
-            <p class="section-kicker">Start a conversation</p>
-            <h2 id="contact-title">Have a project in mind?</h2>
-            <p>Tell us where you are now, what needs to change, and what a better day-to-day would look like.</p>
-            <div class="contact-details">
-                <div class="contact-phone-group">
-                    <span class="contact-method-label">Call</span>
-                    <a class="contact-phone" href="tel:+19562226652">956-222-6652</a>
-                </div>
-            </div>
-        </div>
-
-        <form class="contact-form" data-scroll-reveal>
-            <div class="form-field">
-                <label for="first-name">First name</label>
-                <input id="first-name" name="first-name" type="text" autocomplete="given-name" required>
-            </div>
-            <div class="form-field">
-                <label for="last-name">Last name</label>
-                <input id="last-name" name="last-name" type="text" autocomplete="family-name" required>
-            </div>
-            <div class="form-field">
-                <label for="email">Email</label>
-                <input id="email" name="email" type="email" autocomplete="email" required>
-            </div>
-            <div class="form-field form-field-wide">
-                <label for="company">Company <span>(optional)</span></label>
-                <input id="company" name="company" type="text" autocomplete="organization">
-            </div>
-            <div class="form-field form-field-wide">
-                <label for="message">How can we help?</label>
-                <textarea id="message" name="message" rows="5" required></textarea>
-            </div>
-            <div class="form-actions form-field-wide">
-                <button class="contact-submit" type="submit">Send your message</button>
-            </div>
-        </form>
     </section>
 </main>
 
-<!-----------------------------------------footer section----------------------------------------->
 <footer class="site-footer" id="footer">
     <div class="footer-main" data-scroll-reveal>
-        <div class="footer-brand">
-            <a class="footer-wordmark" href="#" aria-label="m-tech Studios home">
-                <img src="images/m-tech-modern.png" alt="m-tech Studios Logo" width="250" height="150">
-            </a>
-            <p>Websites, applications, workflow automation, custom software, and PC builds for small businesses.</p>
-        </div>
-
-        <nav class="footer-navigation" aria-label="Footer navigation">
-            <h2>Explore</h2>
-            <ul>
-                <li><a href="#services">Services</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#portfolio">Portfolio</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
-
-        <div class="footer-social">
-            <h2>Follow along</h2>
-            <ul class="social-links" aria-label="Social profiles, coming soon">
-                <li>
-                    <a href="#" aria-label="Instagram profile coming soon" title="Instagram — coming soon">
-                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                            <rect x="3" y="3" width="18" height="18" rx="5"></rect>
-                            <circle cx="12" cy="12" r="4"></circle>
-                            <circle class="social-icon-dot" cx="18" cy="6" r="1"></circle>
-                        </svg>
-                    </a>
-                </li>
-                <li>
-                    <a href="#" aria-label="LinkedIn profile coming soon" title="LinkedIn — coming soon">
-                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M5 9v10M5 5v.01M10 19v-6a4 4 0 0 1 8 0v6M10 9v10"></path>
-                        </svg>
-                    </a>
-                </li>
-                <li>
-                    <a href="#" aria-label="Facebook profile coming soon" title="Facebook — coming soon">
-                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M14 8h3V4h-3a5 5 0 0 0-5 5v2H6v4h3v5h4v-5h3l1-4h-4V9a1 1 0 0 1 1-1z"></path>
-                        </svg>
-                    </a>
-                </li>
-            </ul>
-        </div>
+        <div class="footer-brand"><a class="footer-wordmark" href="index.html" aria-label="m-tech Studios home"><img src="images/m-tech-modern.png" alt="m-tech Studios Logo" width="250" height="150"></a><p>Websites, applications, workflow automation, custom software, and PC builds for small businesses.</p></div>
+        <nav class="footer-navigation" aria-label="Footer navigation"><h2>Explore</h2><ul><li><a href="services.html">Services</a></li><li><a href="about.html">About</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+        <div class="footer-social"><h2>Follow along</h2><p class="footer-social-note">Social profiles coming soon.</p></div>
     </div>
-
-    <div class="footer-bottom" data-scroll-reveal>
-        <p>&copy; 2026 m-tech Studios. All rights reserved.</p>
-        <div class="footer-actions">
-            <a href="#contact">Have a project in mind? Let’s talk.</a>
-            <a class="admin-login" href="/admin/login" aria-label="Admin log in">Admin log in</a>
-        </div>
-    </div>
+    <div class="footer-bottom" data-scroll-reveal><p>&copy; 2026 m-tech Studios. All rights reserved.</p><div class="footer-actions"><a href="contact.html">Have a project in mind? Let&#8217;s talk.</a></div></div>
 </footer>
-
 </body>
 </html>
